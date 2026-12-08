@@ -34,6 +34,15 @@ interface BacktestApiResponse {
   takeProfitPct: number;
   source: string;
   result: BacktestResult;
+  arena?: Array<{
+    strategy: StrategyType;
+    totalReturnPct: number;
+    alphaPct: number;
+    sharpeRatio: number;
+    maxDrawdownPct: number;
+    winRatePct: number;
+    tradesCount: number;
+  }>;
   error?: string;
 }
 
@@ -444,6 +453,73 @@ export default function HomePage() {
                 <div className="mt-0.5 text-[11px] text-slate-400">Gross win / loss</div>
               </div>
             </div>
+
+            {/* Multi-Strategy Arena (Head-to-Head) */}
+            {btData.arena && btData.arena.length > 0 && (
+              <div className="glass-panel rounded-2xl border border-slate-800 bg-slate-900/70 p-4 backdrop-blur">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="font-semibold text-white">
+                    Multi-Strategy Arena ({btData.asset.symbol} · {btData.days}d · Click to Switch)
+                  </span>
+                  <span className="text-[11px] text-slate-400">
+                    All 3 strategies tested with identical {btData.feeBps} bps fee & {btData.stopLossPct}% SL
+                  </span>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  {btData.arena.map((row) => {
+                    const isBest =
+                      row.sharpeRatio ===
+                      Math.max(...(btData.arena?.map((x) => x.sharpeRatio) || [row.sharpeRatio]));
+                    const active = row.strategy === r.strategy;
+                    return (
+                      <button
+                        key={row.strategy}
+                        type="button"
+                        onClick={() => {
+                          setStrategy(row.strategy);
+                          runBacktestNow(
+                            coinId,
+                            row.strategy,
+                            days,
+                            capital,
+                            feeBps,
+                            stopLossPct,
+                            takeProfitPct
+                          );
+                        }}
+                        className={`rounded-xl border p-3 text-left transition ${
+                          active
+                            ? "border-amber-400/60 bg-amber-500/10"
+                            : "border-slate-800 bg-slate-950/60 hover:border-slate-700"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="font-semibold text-white">
+                            {STRATEGIES.find((s) => s.id === row.strategy)?.label}
+                          </span>
+                          {isBest && (
+                            <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">
+                              Top Sharpe
+                            </span>
+                          )}
+                        </div>
+                        <div className="mt-1.5 flex flex-wrap gap-3 text-[11px] text-slate-300">
+                          <span>
+                            Return:{" "}
+                            <strong className={row.totalReturnPct >= 0 ? "text-emerald-300" : "text-rose-300"}>
+                              {row.totalReturnPct >= 0 ? "+" : ""}
+                              {row.totalReturnPct.toFixed(1)}%
+                            </strong>
+                          </span>
+                          <span>Sharpe: <strong className="text-amber-300">{row.sharpeRatio.toFixed(2)}</strong></span>
+                          <span>MaxDD: <strong className="text-rose-300">-{row.maxDrawdownPct.toFixed(1)}%</strong></span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             <div className="glass-panel rounded-2xl border border-slate-800 bg-slate-900/75 p-5 backdrop-blur">
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">

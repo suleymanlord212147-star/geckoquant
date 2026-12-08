@@ -38,6 +38,25 @@ export async function GET(req: NextRequest) {
       takeProfitPct,
     });
 
+    const arena = (["ema_cross", "rsi_reversion", "breakout"] as StrategyType[]).map((strat) => {
+      const r = runBacktest(points, {
+        strategy: strat,
+        initialCapital: capital,
+        feeBps,
+        stopLossPct,
+        takeProfitPct,
+      });
+      return {
+        strategy: strat,
+        totalReturnPct: r.totalReturnPct,
+        alphaPct: r.alphaPct,
+        sharpeRatio: r.sharpeRatio,
+        maxDrawdownPct: r.maxDrawdownPct,
+        winRatePct: r.winRatePct,
+        tradesCount: r.tradesCount,
+      };
+    });
+
     return NextResponse.json({
       asset,
       days,
@@ -46,6 +65,7 @@ export async function GET(req: NextRequest) {
       takeProfitPct,
       source,
       result,
+      arena,
     });
   } catch (err) {
     return NextResponse.json(

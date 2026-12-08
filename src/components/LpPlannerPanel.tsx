@@ -117,6 +117,47 @@ export default function LpPlannerPanel({ pools }: { pools: LpPoolOption[] }) {
         </div>
       </div>
 
+      {/* LP vs HODL SVG Curve */}
+      {(() => {
+        const w = 520;
+        const h = 110;
+        const padX = 36;
+        const padY = 14;
+        const iw = w - padX * 2;
+        const ih = h - padY * 2;
+        const vals = scenarios.flatMap((s) => [s.netLpValue, s.hodlValue]);
+        const minV = Math.min(...vals) * 0.95;
+        const maxV = Math.max(...vals) * 1.05;
+        const sp = Math.max(1, maxV - minV);
+        const xAt = (i: number) => padX + (i / (scenarios.length - 1)) * iw;
+        const yAt = (v: number) => padY + ih - ((v - minV) / sp) * ih;
+        const lpPath = scenarios.map((s, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)},${yAt(s.netLpValue).toFixed(1)}`).join(" ");
+        const hodlPath = scenarios.map((s, i) => `${i === 0 ? "M" : "L"}${xAt(i).toFixed(1)},${yAt(s.hodlValue).toFixed(1)}`).join(" ");
+        return (
+          <div className="mb-3 rounded-xl border border-slate-800/80 bg-slate-950/60 p-2.5">
+            <div className="mb-1 flex items-center justify-between text-[10px] text-slate-400">
+              <span>Payoff Curve Across Price Shocks (-50% → +200%)</span>
+              <span>
+                <strong className="text-emerald-300">Green = Net LP</strong> ·{" "}
+                <strong className="text-cyan-300">Dashed = HODL</strong>
+              </span>
+            </div>
+            <svg viewBox={`0 0 ${w} ${h}`} className="h-28 w-full">
+              <path d={hodlPath} fill="none" stroke="#22d3ee" strokeWidth="1.5" strokeDasharray="4 3" />
+              <path d={lpPath} fill="none" stroke="#34d399" strokeWidth="2.2" />
+              {scenarios.map((s, i) => (
+                <g key={s.movePct}>
+                  <circle cx={xAt(i)} cy={yAt(s.netLpValue)} r="3" fill="#34d399" />
+                  <text x={xAt(i)} y={h - 2} textAnchor="middle" className="fill-slate-500 text-[9px]">
+                    {s.movePct > 0 ? `+${s.movePct}%` : `${s.movePct}%`}
+                  </text>
+                </g>
+              ))}
+            </svg>
+          </div>
+        );
+      })()}
+
       <div className="overflow-x-auto rounded-xl border border-slate-800">
         <table className="w-full text-left text-xs">
           <thead className="bg-slate-950/90 text-[11px] uppercase tracking-wider text-slate-400">
