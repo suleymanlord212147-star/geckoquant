@@ -17,18 +17,18 @@ export const QUANT_TOUR_STEPS = [
   {
     targetId: "tour-quant-chart",
     placement: "below" as const,
-    title: "2. Inspect Sharpe, Drawdown & Equity Curve",
+    title: "2. Arena, Equity Curve & Monte Carlo Risk Fan",
     icon: LineChart,
     accent: "text-cyan-400",
-    body: "Compare your strategy's live equity curve against Buy & Hold, verify Sharpe Ratio, Max Drawdown %, Win Rate, and export the full trade ledger with Export CSV.",
+    body: "Compare all 3 strategies head-to-head in the Multi-Strategy Arena, inspect Sharpe/Drawdown on the Equity Curve, check the 400-path Monte Carlo Risk Fan (P5/Median/P95), and export CSV.",
   },
   {
     targetId: "tour-quant-lp",
     placement: "below" as const,
-    title: "3. Model LP Impermanent Loss vs. Fees",
+    title: "3. LP Impermanent Loss & Payoff Curve",
     icon: Layers,
     accent: "text-emerald-400",
-    body: "Test real Solana DEX pools across -50% to +200% price shocks to see whether live fee APR outweighs Impermanent Loss.",
+    body: "Test real Solana DEX pools across -50% to +200% price shocks with the live LP vs. HODL Payoff SVG curve to verify whether fee APR beats Impermanent Loss.",
   },
   {
     targetId: "tour-quant-paper",

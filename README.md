@@ -23,3 +23,8 @@ npm run dev
 ```
 
 *Powered by CoinGecko API & GeckoTerminal.*
+
+## Additional Quantitative Modules
+- **Multi-Strategy Arena:** Simultaneously benchmarks `EMA Crossover (5/14)`, `RSI Mean Reversion (14)`, and `10-Bar Breakout` on the selected asset and lookback with identical fee/slippage (`bps`) and Stop-Loss rules, highlighting the `Top Sharpe` winner.
+- **400-Path Monte Carlo Forward Risk Fan:** Bootstraps real backtest trade returns 24 trades forward to stress-test `P5` downside, `P50` median, `P95` upside equity, and `>30% DD Risk %`.
+- **LP vs. HODL Payoff Curve SVG:** Visualizes net LP equity vs. pure HODL across `-50%` to `+200%` price shocks alongside estimated fee APR.
