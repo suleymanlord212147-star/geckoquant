@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import EquityCurveSvg from "@/components/EquityCurveSvg";
 import LpPlannerPanel, { type LpPoolOption } from "@/components/LpPlannerPanel";
+import MonteCarloSvg from "@/components/MonteCarloSvg";
 import PaperDeskPanel from "@/components/PaperDeskPanel";
 import QuantGuideModal, { QUANT_TOUR_KEY, QuantGuideButton } from "@/components/QuantGuideModal";
 import type { BacktestResult, StrategyType } from "@/lib/backtest-engine";
@@ -600,6 +601,9 @@ export default function HomePage() {
             </div>
           </div>
         )}
+
+        {/* Monte Carlo Risk Fan */}
+        {btData && r && <MonteCarloSvg trades={r.trades} initialCapital={r.initialCapital} />}
 
         {/* LP Impermanent Loss & Paper Trading Desk */}
         <div className="grid gap-6 lg:grid-cols-2">
